@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #060b19;
+    font-family: 'Montserrat', sans-serif;
+    color: #f8fafc;
+}
+
+/* Cielo nocturno de diciembre */
+.cielo-diciembre {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 25%, #16284c 0%, #0b1429 55%, #050914 100%);
+    z-index: 1;
+    overflow: hidden;
+}
+
+.aurora {
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    top: -20%;
+    left: -20%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.aurora-1 {
+    background: radial-gradient(ellipse at 30% 30%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 65%, rgba(251, 191, 36, 0.12) 0%, transparent 50%);
+    animation: deslizarAurora 18s ease-in-out infinite alternate;
+}
+
+.aurora-2 {
+    background: radial-gradient(ellipse at 70% 25%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 35% 75%, rgba(99, 102, 241, 0.14) 0%, transparent 55%);
+    animation: deslizarAurora 24s ease-in-out infinite alternate-reverse;
+}
+
+.resplandor-luna {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 500px;
+    height: 500px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(253, 230, 138, 0.11) 0%, rgba(125, 211, 252, 0.07) 48%, transparent 72%);
+    animation: latidoSuave 6s ease-in-out infinite alternate;
+}
+
+/* Canvas de nieve y luces */
+#canvas-diciembre {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Contenedor central */
+.contenedor {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Tarjeta editorial de temporada */
+.tarjeta-diciembre {
+    position: relative;
+    max-width: 390px;
+    padding: 36px 30px;
+    text-align: center;
+    background: linear-gradient(155deg, rgba(15, 27, 54, 0.72), rgba(7, 13, 28, 0.84));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(253, 230, 138, 0.28);
+    border-radius: 24px;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.7),
+        inset 0 0 24px rgba(186, 230, 253, 0.08);
+    animation: flotar 5s ease-in-out infinite;
+}
+
+.tarjeta-diciembre::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(186, 230, 253, 0.14);
+    border-radius: 17px;
+    pointer-events: none;
+}
+
+.fecha-etiqueta {
+    display: inline-block;
+    padding: 5px 14px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    color: #fde68a;
+    background: rgba(253, 230, 138, 0.1);
+    border: 1px solid rgba(253, 230, 138, 0.25);
+    border-radius: 50px;
+    margin-bottom: 12px;
+}
+
+.icono-temporada {
+    font-size: 1.4rem;
+    color: #bae6fd;
+    margin-bottom: 6px;
+    text-shadow: 0 0 12px rgba(186, 230, 253, 0.7);
+}
+
+.tarjeta-diciembre h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.05rem;
+    font-weight: 600;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #ffffff, #fde68a, #bae6fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.linea-luz {
+    width: 85px;
+    height: 1px;
+    margin: 14px auto 16px;
+    background: linear-gradient(90deg, transparent, #fde68a, transparent);
+}
+
+.tarjeta-diciembre p {
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: #e2e8f0;
+    font-weight: 300;
+}
+
+.cierre {
+    display: inline-block;
+    margin-top: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.12rem;
+    color: #fde68a;
+}
+
+@keyframes deslizarAurora {
+    0% { transform: translate(-3%, -3%) rotate(0deg) scale(1); }
+    100% { transform: translate(3%, 3%) rotate(5deg) scale(1.06); }
+}
+
+@keyframes latidoSuave {
+    0% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.75; }
+    100% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
